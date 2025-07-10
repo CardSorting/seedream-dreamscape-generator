@@ -14,7 +14,57 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      image_generations: {
+        Row: {
+          aspect_ratio: string
+          created_at: string
+          error_message: string | null
+          guidance_scale: number
+          height: number | null
+          id: string
+          image_url: string | null
+          prompt: string
+          seed: number | null
+          size: string
+          status: string
+          updated_at: string
+          user_id: string
+          width: number | null
+        }
+        Insert: {
+          aspect_ratio?: string
+          created_at?: string
+          error_message?: string | null
+          guidance_scale?: number
+          height?: number | null
+          id?: string
+          image_url?: string | null
+          prompt: string
+          seed?: number | null
+          size?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+          width?: number | null
+        }
+        Update: {
+          aspect_ratio?: string
+          created_at?: string
+          error_message?: string | null
+          guidance_scale?: number
+          height?: number | null
+          id?: string
+          image_url?: string | null
+          prompt?: string
+          seed?: number | null
+          size?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+          width?: number | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

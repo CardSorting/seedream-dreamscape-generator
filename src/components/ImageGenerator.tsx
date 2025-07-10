@@ -10,6 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 import { 
   Sparkles, 
   Settings, 
@@ -77,21 +78,37 @@ export function ImageGenerator() {
     setIsGenerating(true);
     
     try {
-      // Simulate API call - in real implementation, you'd call the Seedream API
-      await new Promise(resolve => setTimeout(resolve, 3000));
-      
-      // Mock generated image URL - in real implementation, this would come from the API
-      const mockImageUrl = `https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1024&h=1024&fit=crop&crop=center`;
-      setGeneratedImage(mockImageUrl);
+      const { data, error } = await supabase.functions.invoke('generate-image', {
+        body: {
+          prompt: params.prompt,
+          seed: params.seed,
+          aspect_ratio: params.aspect_ratio,
+          size: params.size,
+          width: params.width,
+          height: params.height,
+          guidance_scale: params.guidance_scale,
+        }
+      });
+
+      if (error) {
+        throw error;
+      }
+
+      if (data.error) {
+        throw new Error(data.error);
+      }
+
+      setGeneratedImage(data.image_url);
       
       toast({
         title: "Image generated!",
         description: "Your AI image has been successfully created.",
       });
     } catch (error) {
+      console.error('Generation error:', error);
       toast({
         title: "Generation failed",
-        description: "There was an error generating your image. Please try again.",
+        description: error.message || "There was an error generating your image. Please try again.",
         variant: "destructive",
       });
     } finally {
